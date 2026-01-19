@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h3>Запись добровольцем</h3>
+                <p class="mb-0">Заполните форму для участия в миссии колонизации Марса</p>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="surname" class="form-label">Фамилия</label>
+                            <input type="text" class="form-control" id="surname" name="surname" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="name" class="form-label">Имя</label>
+                            <input type="text" class="form-control" id="name" name="name" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="profession" class="form-label">Основная профессия</label>
+                        <select class="form-select" id="profession" name="profession" required>
+                            <option value="">Выберите профессию</option>
+                            <option value="research_engineer">Инженер-исследователь</option>
+                            <option value="pilot">Пилот</option>
+                            <option value="builder">Строитель</option>
+                            <option value="exobiologist">Экзобиолог</option>
+                            <option value="doctor">Врач</option>
+                            <option value="terraformer">Инженер по терраформированию</option>
+                            <option value="climatologist">Климатолог</option>
+                            <option value="radiation_specialist">Специалист по радиационной защите</option>
+                            <option value="astrogeologist">Астрогеолог</option>
+                            <option value="glaciologist">Гляциолог</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Пол</label>
+                        <div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="gender" id="male" value="male">
+                                <label class="form-check-label" for="male">Мужской</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="gender" id="female" value="female">
+                                <label class="form-check-label" for="female">Женский</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="motivation" class="form-label">Мотивация</label>
+                        <textarea class="form-control" id="motivation" name="motivation" rows="4" required></textarea>
+                        <small class="form-text text-muted">Расскажите, почему вы хотите присоединиться к миссии</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="stay_on_mars" name="stay_on_mars">
+                            <label class="form-check-label" for="stay_on_mars">
+                                Готовы ли остаться на Марсе?
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="photo" class="form-label">Фото (опционально)</label>
+                        <input class="form-control" type="file" id="photo" name="photo" accept="image/*">
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg">Отправить заявку</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

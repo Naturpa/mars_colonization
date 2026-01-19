@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h3>Информация о колонисте</h3>
+            </div>
+            <div class="card-body">
+                <h2 class="text-center mb-4">{{ user.surname }} {{ user.name }}</h2>
+                <h4 class="text-center text-info mb-4">Родной город: {{ user.city_from }}</h4>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <table class="table">
+                            <tr>
+                                <th>Возраст:</th>
+                                <td>{{ user.age }} лет</td>
+                            </tr>
+                            <tr>
+                                <th>Должность:</th>
+                                <td>{{ user.position }}</td>
+                            </tr>
+                            <tr>
+                                <th>Специальность:</th>
+                                <td>{{ user.speciality }}</td>
+                            </tr>
+                            <tr>
+                                <th>Адрес на Марсе:</th>
+                                <td>{{ user.address }}</td>
+                            </tr>
+                            <tr>
+                                <th>Email:</th>
+                                <td>{{ user.email }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Карта родного города:</h5>
+                        <div class="map-container" style="height: 300px; border: 1px solid #ddd; border-radius: 5px;">
+                            <iframe
+                                width="100%"
+                                height="100%"
+                                frameborder="0"
+                                scrolling="no"
+                                marginheight="0"
+                                marginwidth="0"
+                                src="https://yandex.ru/map-widget/v1/?text={{ user.city_from }}&z=12&lang=ru_RU"
+                                style="border: none;">
+                            </iframe>
+                        </div>
+                        <p class="text-muted mt-2">
+                            <small>Карта предоставлена Яндекс.Карты</small>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-4 text-center">
+                    <a href="javascript:history.back()" class="btn btn-secondary">Назад</a>
+                    <a href="{{ url_for('index') }}" class="btn btn-primary">На главную</a>
+                    <a href="/api/users/{{ user.id }}" class="btn btn-outline-info" target="_blank">
+                        API данные
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

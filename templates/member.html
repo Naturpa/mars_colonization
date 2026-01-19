@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h3>Информация о члене экипажа</h3>
+            </div>
+            <div class="card-body text-center">
+                <h2 class="mb-4">{{ member.name }} {{ member.surname }}</h2>
+
+                {% if member.photo %}
+                <div class="mb-4">
+                    <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center"
+                         style="width: 200px; height: 200px; border: 3px solid #007bff;">
+                        <span class="display-4">👨‍🚀</span>
+                    </div>
+                    <p class="text-muted mt-2">Фото: {{ member.photo }}</p>
+                </div>
+                {% endif %}
+
+                <div class="mb-4">
+                    <h4>Специальности:</h4>
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        {% for specialty in specialties %}
+                        <span class="badge bg-secondary fs-6 p-2">{{ specialty }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <a href="/member/0" class="btn btn-outline-primary">Первый член экипажа</a>
+                    <a href="/member/1" class="btn btn-outline-primary">Второй член экипажа</a>
+                    <a href="/member/2" class="btn btn-outline-primary">Третий член экипажа</a>
+                    <a href="/member/random" class="btn btn-outline-success">Случайный член экипажа</a>
+                </div>
+
+                <div class="mt-4">
+                    <p class="text-muted">ID члена экипажа: {{ member.id }}</p>
+                    <a href="{{ url_for('distribution') }}" class="btn btn-link">← Вернуться к размещению по каютам</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

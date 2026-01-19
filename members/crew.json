@@ -1,0 +1,88 @@
+{
+  "crew": [
+    {
+      "id": 1,
+      "name": "Иван",
+      "surname": "Петров",
+      "photo": "captain.jpg",
+      "specialties": ["Капитан", "Инженер-исследователь", "Пилот"]
+    },
+    {
+      "id": 2,
+      "name": "Мария",
+      "surname": "Сидорова",
+      "photo": "doctor.jpg",
+      "specialties": ["Врач", "Экзобиолог", "Биолог"]
+    },
+    {
+      "id": 3,
+      "name": "Алексей",
+      "surname": "Иванов",
+      "photo": "engineer.jpg",
+      "specialties": ["Инженер жизнеобеспечения", "Строитель", "Механик"]
+    },
+    {
+      "id": 4,
+      "name": "Екатерина",
+      "surname": "Смирнова",
+      "photo": "scientist.jpg",
+      "specialties": ["Астрогеолог", "Гляциолог", "Исследователь"]
+    },
+    {
+      "id": 5,
+      "name": "Дмитрий",
+      "surname": "Кузнецов",
+      "photo": "pilot.jpg",
+      "specialties": ["Пилот", "Штурман", "Навигатор"]
+    },
+    {
+      "id": 6,
+      "name": "Ольга",
+      "surname": "Попова",
+      "photo": "climatologist.jpg",
+      "specialties": ["Климатолог", "Метеоролог", "Исследователь"]
+    },
+    {
+      "id": 7,
+      "name": "Сергей",
+      "surname": "Васильев",
+      "photo": "cyber.jpg",
+      "specialties": ["Киберинженер", "Программист", "Электроник"]
+    },
+    {
+      "id": 8,
+      "name": "Анна",
+      "surname": "Фёдорова",
+      "photo": "operator.jpg",
+      "specialties": ["Оператор марсохода", "Техник", "Связист"]
+    },
+    {
+      "id": 9,
+      "name": "Павел",
+      "surname": "Морозов",
+      "photo": "terraformer.jpg",
+      "specialties": ["Инженер по терраформированию", "Эколог", "Почвовед"]
+    },
+    {
+      "id": 10,
+      "name": "Наталья",
+      "surname": "Волкова",
+      "photo": "radiation.jpg",
+      "specialties": ["Специалист по радиационной защите", "Физик", "Инженер"]
+    },
+    {
+      "id": 11,
+      "name": "Андрей",
+      "surname": "Алексеев",
+      "photo": "drone.jpg",
+      "specialties": ["Пилот дронов", "Оператор", "Техник"]
+    },
+    {
+      "id": 12,
+      "name": "Татьяна",
+      "surname": "Лебедева",
+      "photo": "researcher.jpg",
+      "specialties": ["Исследователь", "Биохимик", "Лаборант"]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h3>Оформление каюты</h3>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Параметр</th>
+                                <th>Значение</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Пол</td>
+                                <td>{{ 'Мужской' if sex == 'male' else 'Женский' }}</td>
+                            </tr>
+                            <tr>
+                                <td>Возраст</td>
+                                <td>{{ age }} лет</td>
+                            </tr>
+                            <tr>
+                                <td>Цвет стен</td>
+                                <td>
+                                    {% if sex == 'male' %}
+                                    <span class="text-primary">Синий</span>
+                                    {% elif sex == 'female' %}
+                                    <span class="text-danger">Розовый</span>
+                                    {% else %}
+                                    <span class="text-secondary">Серый</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Эмблема</td>
+                                <td>
+                                    {% if age < 21 %}
+                                    <img src="{{ url_for('static', filename='img/young.png') }}"
+                                         alt="Эмблема для молодых"
+                                         style="max-height: 100px;">
+                                    <p><small>Эмблема для молодых колонистов</small></p>
+                                    {% else %}
+                                    <img src="{{ url_for('static', filename='img/adult.png') }}"
+                                         alt="Эмблема для взрослых"
+                                         style="max-height: 100px;">
+                                    <p><small>Эмблема для взрослых колонистов</small></p>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-4">
+                    <h5>Примеры оформления:</h5>
+                    <div class="btn-group" role="group">
+                        <a href="{{ url_for('room', sex='male', age=20) }}" class="btn btn-outline-primary">Мужчина 20 лет</a>
+                        <a href="{{ url_for('room', sex='male', age=30) }}" class="btn btn-outline-primary">Мужчина 30 лет</a>
+                        <a href="{{ url_for('room', sex='female', age=18) }}" class="btn btn-outline-danger">Женщина 18 лет</a>
+                        <a href="{{ url_for('room', sex='female', age=25) }}" class="btn btn-outline-danger">Женщина 25 лет</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 text-center">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h3>500 - Ошибка сервера</h3>
+            </div>
+            <div class="card-body">
+                <h1 class="display-1">⚠️</h1>
+                <h4>Что-то пошло не так на Марсе!</h4>
+                <p>На сервере произошла ошибка. Мы уже работаем над ее устранением.</p>
+                <a href="{{ url_for('index') }}" class="btn btn-primary">
+                    Вернуться на главную
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

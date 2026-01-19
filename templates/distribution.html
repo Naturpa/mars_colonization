@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h3>Размещение по каютам</h3>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    {% for member in crew %}
+                    {% set cabin_num = loop.index %}
+                    <div class="list-group-item">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1">{{ member.name }} {{ member.surname }}</h5>
+                            <span class="badge bg-primary rounded-pill">Каюта №{{ cabin_num }}</span>
+                        </div>
+                        {% if cabin_num == 1 %}
+                        <p class="mb-1 text-success"><i class="bi bi-star-fill"></i> Капитан корабля</p>
+                        {% endif %}
+                        <small>Специальности: {{ member.specialties|join(', ') }}</small>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

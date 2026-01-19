@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h3>Добро пожаловать на борт!</h3>
+            </div>
+            <div class="card-body">
+                <p class="lead">Вы находитесь на главной странице системы управления марсианской миссией.</p>
+
+                <div class="mt-4">
+                    <h4>Доступные разделы:</h4>
+                    <div class="list-group">
+                        <a href="{{ url_for('list_prof', list_type='ul') }}" class="list-group-item list-group-item-action">
+                            <i class="bi bi-list-ul"></i> Список профессий
+                        </a>
+                        <a href="{{ url_for('distribution') }}" class="list-group-item list-group-item-action">
+                            <i class="bi bi-people"></i> Размещение по каютам
+                        </a>
+                        <a href="/member/0" class="list-group-item list-group-item-action">
+                            <i class="bi bi-person"></i> Информация о члене экипажа
+                        </a>
+                        <a href="{{ url_for('room', sex='male', age=25) }}" class="list-group-item list-group-item-action">
+                            <i class="bi bi-door-open"></i> Оформление каюты
+                        </a>
+                        <a href="{{ url_for('astronaut_selection') }}" class="list-group-item list-group-item-action">
+                            <i class="bi bi-pencil-square"></i> Запись добровольцем
+                        </a>
+                        <a href="{{ url_for('gallery') }}" class="list-group-item list-group-item-action">
+                            <i class="bi bi-images"></i> Галерея
+                        </a>
+
+                        {% if current_user.is_authenticated %}
+                        <a href="{{ url_for('jobs_list') }}" class="list-group-item list-group-item-action">
+                            <i class="bi bi-briefcase"></i> Работы
+                        </a>
+                        <a href="{{ url_for('departments') }}" class="list-group-item list-group-item-action">
+                            <i class="bi bi-building"></i> Департаменты
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if current_user.is_authenticated %}
+                <div class="mt-4">
+                    <div class="alert alert-success">
+                        <h5>Добро пожаловать, {{ current_user.surname }} {{ current_user.name }}!</h5>
+                        <p>Статус: {{ current_user.position }}</p>
+                    </div>
+
+                    {% if current_user.id == 1 %}
+                    <div class="alert alert-warning">
+                        <h5><i class="bi bi-star-fill"></i> Вы капитан корабля</h5>
+                        <p>У вас есть полный доступ ко всем функциям системы.</p>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                <div class="mt-4">
+                    <h5>Быстрые ссылки:</h5>
+                    <div class="btn-group" role="group">
+                        <a href="/member/0" class="btn btn-outline-primary">Первый член экипажа</a>
+                        <a href="/member/1" class="btn btn-outline-primary">Второй член экипажа</a>
+                        <a href="/member/random" class="btn btn-outline-success">Случайный член</a>
+                        <a href="{{ url_for('room', sex='female', age=19) }}" class="btn btn-outline-info">Каюта (женщина 19)</a>
+                        <a href="{{ url_for('room', sex='male', age=30) }}" class="btn btn-outline-info">Каюта (мужчина 30)</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Простая версия блока с работами -->
+        {% if current_user.is_authenticated and jobs %}
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h4>Активные работы</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for job in jobs[:3] %}
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Работа #{{ job.id }}</h5>
+                                <p class="card-text">{{ job.job[:60] }}...</p>
+                                <p class="card-text">
+                                    <small class="text-muted">
+                                        Объем: {{ job.work_size }} часов
+                                    </small>
+                                </p>
+                                {% if job.is_finished %}
+                                <span class="badge bg-success">Завершено</span>
+                                {% else %}
+                                <span class="badge bg-warning">В процессе</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <a href="{{ url_for('jobs_list') }}" class="btn btn-outline-info">Все работы</a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

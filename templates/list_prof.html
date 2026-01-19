@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h3>Профессии для колонизации Марса</h3>
+            </div>
+            <div class="card-body">
+                {% if list_type == 'ul' %}
+                <h4>Маркированный список:</h4>
+                <ul class="list-group">
+                    {% for prof in professions %}
+                    <li class="list-group-item">{{ prof }}</li>
+                    {% endfor %}
+                </ul>
+                {% elif list_type == 'ol' %}
+                <h4>Нумерованный список:</h4>
+                <ol class="list-group list-group-numbered">
+                    {% for prof in professions %}
+                    <li class="list-group-item">{{ prof }}</li>
+                    {% endfor %}
+                </ol>
+                {% else %}
+                <div class="alert alert-danger">
+                    <h4>Неверный параметр списка!</h4>
+                    <p>Используйте 'ul' для маркированного списка или 'ol' для нумерованного.</p>
+                    <a href="{{ url_for('list_prof', list_type='ul') }}" class="btn btn-outline-danger">Маркированный список</a>
+                    <a href="{{ url_for('list_prof', list_type='ol') }}" class="btn btn-outline-danger">Нумерованный список</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

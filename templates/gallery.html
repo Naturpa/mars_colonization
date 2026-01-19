@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-10 offset-md-1">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h3>Галерея марсианских ландшафтов</h3>
+            </div>
+            <div class="card-body">
+
+                <!-- Carousel -->
+                {% if images %}
+                <div id="marsCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-indicators">
+                        {% for i in range(images|length) %}
+                        <button type="button" data-bs-target="#marsCarousel" data-bs-slide-to="{{ i }}"
+                                {% if i == 0 %}class="active"{% endif %}></button>
+                        {% endfor %}
+                    </div>
+
+                    <div class="carousel-inner">
+                        {% for image in images %}
+                        <div class="carousel-item {% if loop.first %}active{% endif %}">
+                            <img src="{{ url_for('static', filename='uploads/' + image) }}"
+                                 class="d-block w-100"
+                                 alt="Марсианский ландшафт {{ loop.index }}"
+                                 style="max-height: 500px; object-fit: cover;">
+                            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                                <h5>Марсианский ландшафт {{ loop.index }}</h5>
+                                <p>Фото из архива марсианской миссии</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <button class="carousel-control-prev" type="button" data-bs-target="#marsCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#marsCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+                {% else %}
+                <div class="alert alert-info">
+                    <h5>Галерея пуста</h5>
+                    <p>Загрузите первые изображения, чтобы начать просмотр.</p>
+                </div>
+                {% endif %}
+
+                <!-- Upload form -->
+                <div class="card mt-4">
+                    <div class="card-header bg-secondary text-white">
+                        <h4>Загрузить новое изображение</h4>
+                    </div>
+                    <div class="card-body">
+                        <form method="POST" enctype="multipart/form-data">
+                            <div class="mb-3">
+                                <label for="photo" class="form-label">Выберите изображение</label>
+                                <input type="file" class="form-control" id="photo" name="photo" accept="image/*" required>
+                                <small class="form-text text-muted">Поддерживаемые форматы: JPG, JPEG, PNG, GIF</small>
+                            </div>
+                            <button type="submit" class="btn btn-success">Загрузить</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Thumbnails -->
+                {% if images %}
+                <div class="mt-4">
+                    <h4>Все изображения</h4>
+                    <div class="row row-cols-2 row-cols-md-4 g-4">
+                        {% for image in images %}
+                        <div class="col">
+                            <div class="card h-100">
+                                <img src="{{ url_for('static', filename='uploads/' + image) }}"
+                                     class="card-img-top"
+                                     alt="Thumbnail {{ loop.index }}"
+                                     style="height: 150px; object-fit: cover;"
+                                     data-bs-target="#marsCarousel"
+                                     data-bs-slide-to="{{ loop.index0 }}">
+                                <div class="card-body text-center">
+                                    <small class="text-muted">Изображение {{ loop.index }}</small>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block scripts %}
+<script>
+// Активация перехода к слайду при клике на миниатюру
+document.addEventListener('DOMContentLoaded', function() {
+    const thumbnails = document.querySelectorAll('.card-img-top[data-bs-slide-to]');
+    thumbnails.forEach(thumb => {
+        thumb.addEventListener('click', function() {
+            const slideTo = this.getAttribute('data-bs-slide-to');
+            const carousel = new bootstrap.Carousel(document.getElementById('marsCarousel'));
+            carousel.to(slideTo);
+        });
+    });
+});
+</script>
+{% endblock %}
+{% endblock %}
